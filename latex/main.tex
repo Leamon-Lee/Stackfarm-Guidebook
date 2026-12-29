@@ -1,0 +1,91 @@
+% !TeX program = lualatex
+\documentclass{stackfarm-guidebook}
+\usepackage{multirow}
+\newfontfamily\stackfarmarial{Arial}
+
+\newcommand{\guideversion}{V26.0.1.0}
+
+\title{\zihao{-2}\bfseries Stack Farm 实验室指南\\[0.35em]{\zihao{-4}\mdseries\texttt{\guideversion}}}
+\author{Stack Farm Lab}
+\date{2026 年 12 月}
+
+\setcounter{tocdepth}{2}
+
+\begin{document}
+
+\maketitle
+\section*{前言}
+\addcontentsline{toc}{section}{前言}
+
+本指南采用 \texttt{VYY.R.D.C} 的版本号规则. 当前版本号为 \texttt{\guideversion}\footnote{版本号中的 \texttt{YY} 为编写年份, \texttt{R} 为该年度的公开版本序号, \texttt{D} 为该版本的编写修订次数, \texttt{C} 为已确认的学长学姐人数. 例如, \texttt{V26.5.1.1} 表示 2026 年第 5 个公开版本的第 1 次编写修订, 并有 1 位学长学姐确认; 是否达到“广泛确认”应以实际确认范围为准.}.
+
+\clearpage
+\tableofcontents
+
+\clearpage
+\section{加入实验室后的账号准备}
+\begin{spacing}{1.08}
+
+加入 Stack Farm 后，请先用本人的 QQ 邮箱申请 JIT 学生邮箱。Google 和 GitHub 账号可以稍后准备，已有账号能正常使用即可。
+
+\subsection{用 QQ 邮箱申请 JIT 学生邮箱}
+
+\noindent\textbf{第一步：查看申请通知。}
+打开金陵科技学院信息化建设与管理中心发布的\official{https://itc.jit.edu.cn/info/1003/3009.htm}{《关于在校学生申请校内邮箱的通知》}，核对收件地址和所需信息。
+
+\medskip
+\noindent\textbf{第二步：发送申请邮件。}
+登录\official{https://mail.qq.com/}{本人的 QQ 邮箱}，点击“写信”。学号、姓名、学院和班级请按本人学生证件上的信息填写。邮件由系统自动收取。请按图~\ref{fig:qq-mail} 的格式，将本人的 11 位学号、姓名、身份证号、学院、班级和联系电话写在同一行，字段之间用空格分隔，不添加其他文字。
+
+\begin{figure}[H]
+\centering
+\small
+\definecolor{mailred}{HTML}{CE3939}
+\begin{tcolorbox}[colback=white,colframe=black!20,colbacktitle=black!7,
+coltitle=black!80,title={\textbf{QQ 邮箱}\quad 写信},arc=1mm,boxrule=.5pt,
+left=7pt,right=7pt,top=6pt,bottom=6pt]
+\setlength{\fboxsep}{4pt}
+\setlength{\fboxrule}{.8pt}
+\newcommand{\mailfield}[2]{\noindent
+\begin{minipage}[c]{.63\linewidth}
+\fcolorbox{mailred}{white}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{#1}}
+\end{minipage}\hfill
+\begin{minipage}[c]{.34\linewidth}\raggedright\footnotesize #2\end{minipage}\par}
+\mailfield{\textbf{学生校内邮箱申请}}{\textbf{1\quad 主题}\\按通知原文填写。}
+\smallskip
+\mailfield{收件人\quad\href{mailto:ly@jit.edu.cn}{\texttt{ly@jit.edu.cn}}}{\textbf{2\quad 收件人}\\核对邮箱地址后再发送。}
+\smallskip
+\noindent\textbf{3\quad 正文}\par\smallskip
+\noindent\fcolorbox{mailred}{white}{%
+\resizebox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{!}{%
+20240000001\enspace 张三\enspace 3201XXXXXXXXXX1234\enspace 软件工程学院\enspace 软件工程2401班\enspace 138XXXX5678}}
+\end{tcolorbox}
+\caption{张三的学生邮箱申请邮件示例（个人信息已脱敏）}
+\label{fig:qq-mail}
+\end{figure}
+申请材料包含身份证号，请只发给通知指定的收件人，不要抄送实验室成员或在群聊中转发邮件截图。
+
+\medskip
+\noindent\textbf{第三步：查收回信并登录。}
+收到开通回信后，访问 \official{http://mail.stu.jit.edu.cn/coremail/}{\texttt{mail.stu.jit.edu.cn}}。学生邮箱后缀为 \texttt{@stu.jit.edu.cn}。登录时，用户名只填\textbf{本人学号}，初始密码为 \texttt{jit@211}。如开通回信另有说明，请以回信为准。
+
+\smallskip
+\noindent\textbf{首次登录后，请按顺序完成以下两项设置。}
+\begin{enumerate}[nosep]
+  \item \textbf{立即修改密码。}将初始密码改为仅用于该邮箱的新密码。
+  \item \textbf{绑定本人微信。}按提示扫码绑定。若未绑定微信，忘记密码后很难找回。
+\end{enumerate}
+
+\subsection{准备 Google 账号}
+已有 Google 账号的同学可以直接使用原账号。在国内注册新账号可能会遇到验证问题，具体注册方法请咨询实验室现任技术管理员。
+
+\subsection{注册 GitHub 账号}
+GitHub 用于项目代码管理与协作。已有账号的同学请确认能正常登录，并记下自己的用户名。在国内注册新账号如遇困难，请咨询实验室现任技术管理员。
+
+\end{spacing}
+\clearpage
+\input{books/github}
+\end{document}
+
+
+

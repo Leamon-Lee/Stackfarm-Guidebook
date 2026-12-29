@@ -1,0 +1,195 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{stackfarm-guidebook}[2026/09/12 Stack Farm 实验室指南自定义命令]
+
+\RequirePackage{needspace}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{etoolbox}
+
+% 课程卡片状态
+\newif\ifcourseopen
+\newif\ifcourseheaderprinted
+\newcounter{courseitem}
+
+\newcommand{\finishcourse}{%
+  \ifcourseopen
+    \par\end{minipage}\end{tcolorbox}%
+    \courseopenfalse
+  \fi
+}
+
+\newcommand{\coursereset}{%
+  \finishcourse
+  \setcounter{courseitem}{0}%
+  \courseheaderprintedfalse
+}
+
+\newcommand{\courseheader}{%
+  \ifcourseheaderprinted\else
+    \par\medskip
+    \noindent
+    \begin{tcolorbox}[
+      enhanced,
+      colback=black!12,
+      colframe=black!12,
+      boxrule=0pt,
+      arc=0pt,
+      outer arc=0pt,
+      boxsep=0pt,
+      left=6pt,
+      right=6pt,
+      top=3pt,
+      bottom=3pt,
+      width=\textwidth
+    ]%
+      \small
+      \begin{minipage}[t]{0.08\linewidth}
+        \raggedright\bfseries 学分
+      \end{minipage}\hfill
+      \begin{minipage}[t]{0.92\linewidth}
+        \bfseries 课程描述
+      \end{minipage}
+    \end{tcolorbox}%
+    \courseheaderprintedtrue
+  \fi
+}
+
+\newenvironment{coursetable}{\par\medskip}{\finishcourse\par\medskip}
+
+\newcommand{\course}[2]{%
+  \finishcourse
+  \courseheader
+  \stepcounter{courseitem}%
+  \ifodd\value{courseitem}
+    \def\coursebg{white}%
+  \else
+    \def\coursebg{black!5}%
+  \fi
+  \begin{tcolorbox}[
+    enhanced,
+    colback=\coursebg,
+    colframe=\coursebg,
+    boxrule=0pt,
+    arc=0pt,
+    outer arc=0pt,
+    boxsep=0pt,
+    left=6pt,
+    right=6pt,
+    top=4pt,
+    bottom=4pt,
+    before skip=1pt,
+    after skip=1pt,
+    width=\textwidth
+  ]%
+    \footnotesize
+    \begin{minipage}[t]{0.08\linewidth}
+      \raggedright\bfseries #2
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.92\linewidth}
+      \textbf{#1}\par
+      \courseopentrue
+      \ignorespaces
+}
+
+% 正式来源, 已修课程和不可选 Major 的统一显示方式
+\newcommand{\official}[2]{\href{#1}{#2}}
+\newcommand{\completedcourse}[2]{%
+  \textcolor{black!50}{\href{#1}{\textcolor{blue!50!white}{#2}}\,\checkmark}%
+}
+\newcommand{\unavailablemajor}[1]{\textcolor{black!40}{\sout{#1}}}
+
+% 历史编者名录：姓名, 邮箱和贡献说明均可按需填写, 邮箱为空时不显示.
+\newcommand{\stackfarmrosteremail}[1]{\href{mailto:#1}{\texttt{#1}}}
+\newcommand{\stackfarmauthor}[3]{%
+  \begin{tabular}[t]{c}
+    \textbf{#1}\\[-0.1em]
+    {\small #2}\\[-0.1em]
+    {\small \stackfarmrosteremail{#3}}
+  \end{tabular}%
+}
+\newcommand{\stackfarmrosterperson}[3]{%
+  \item \textbf{#1}%
+  \ifstrempty{#2}{}{\quad\stackfarmrosteremail{#2}}%
+  \ifstrempty{#3}{}{：#3}%
+}
+
+% 参数：年度主版本, 已收录版本范围, 编者条目, 贡献者条目.
+\newcommand{\stackfarmversionroster}[4]{%
+  \par\medskip
+  \noindent{\large\bfseries #1}\par
+  \ifstrempty{#2}{}{\noindent\textit{已收录版本：}\texttt{#2}\par}
+  \smallskip
+  \noindent\textbf{编者}\par
+  \begin{itemize}[leftmargin=1.7em,itemsep=0.15em,topsep=0.2em,parsep=0pt,partopsep=0pt]
+    #3
+  \end{itemize}
+  \noindent\textbf{贡献者}\par
+  \begin{itemize}[leftmargin=1.7em,itemsep=0.15em,topsep=0.2em,parsep=0pt,partopsep=0pt]
+    #4
+  \end{itemize}
+}
+
+% 在切换标题或分页时自动关闭课程卡片，同时保留标题的可选参数
+\pretocmd{\section}{\coursereset}{}{}
+\pretocmd{\subsection}{\coursereset}{}{}
+% 课程小节需与表头及首条课程保持在同一页
+\pretocmd{\subsubsection}{\coursereset\Needspace{8\baselineskip}}{}{}
+\let\orignewpage\newpage
+\renewcommand{\newpage}{\finishcourse\orignewpage}
+\let\origclearpage\clearpage
+\renewcommand{\clearpage}{\finishcourse\origclearpage}
+
+% 地图附录页面：按地图实际显示宽度创建页面, 并统一添加页眉, 页码和来源
+\newsavebox{\stackfarmmapbox}
+\newlength{\stackfarmmapwidth}
+\newlength{\stackfarmmapheight}
+\newcommand{\stackfarmmapsectiontitle}{}
+
+\newcommand{\stackfarmmapsection}[2]{%
+  \refstepcounter{subsection}%
+  \label{#1}%
+  \addcontentsline{toc}{subsection}{\protect\numberline{\thesubsection}#2}%
+  \def\stackfarmmapsectiontitle{#2}%
+}
+
+\newcommand{\stackfarmmapappendixpage}[3]{%
+  \clearpage
+  \sbox{\stackfarmmapbox}{#3}%
+  \setlength{\stackfarmmapwidth}{\wd\stackfarmmapbox}%
+  \setlength{\stackfarmmapheight}{\dimexpr\ht\stackfarmmapbox+\dp\stackfarmmapbox\relax}%
+  \paperwidth=\stackfarmmapwidth
+  \paperheight=\dimexpr\stackfarmmapheight+75mm\relax
+  \pagewidth=\stackfarmmapwidth
+  \pageheight=\dimexpr\stackfarmmapheight+75mm\relax
+  \newgeometry{margin=0mm}%
+  \textwidth=\stackfarmmapwidth
+  \textheight=\dimexpr\stackfarmmapheight+75mm\relax
+  \hsize=\textwidth
+  \vsize=\textheight
+  \thispagestyle{empty}%
+  \begin{minipage}{\stackfarmmapwidth}
+    \vspace*{5mm}
+    {\scriptsize\hbox to \stackfarmmapwidth{\hspace*{25mm}\thesubsection\quad \stackfarmmapsectiontitle\hfil\thepage\hspace*{25mm}}\par}
+    \vspace{3mm}
+    \begin{minipage}{\dimexpr\stackfarmmapwidth-50mm\relax}
+      \centering
+      {\large\bfseries \thesubsection\quad \stackfarmmapsectiontitle\par}
+      \vspace{2mm}
+      {\small 来源：#1\par}
+      \vspace{1.5mm}
+      \raggedright
+      {\footnotesize #2\par}
+    \end{minipage}
+    \vspace{4mm}
+  \end{minipage}
+
+  \noindent\usebox{\stackfarmmapbox}
+  \vspace*{7mm}
+  \clearpage
+  \restoregeometry
+  \paperwidth=210mm
+  \paperheight=297mm
+  \pagewidth=210mm
+  \pageheight=297mm
+}
+
+\endinput

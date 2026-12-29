@@ -1,0 +1,118 @@
+% !TeX root = ../main.tex
+\section{Git 与 GitHub 小组协作}
+\begin{spacing}{1.1}
+Git 在本地记录文件的修改历史。GitHub 托管远程仓库，方便组员讨论问题、审阅改动和合并成果。下面以张三为小组项目的 \texttt{README.md} 补充启动说明为例，介绍一次完整的协作过程。
+
+\subsection{Git 常用命令}
+安装 \official{https://git-scm.com/downloads}{Git} 后，打开终端。首次使用时，设置提交记录中显示的姓名和邮箱。以下为示例，请换成自己的署名和 GitHub 已验证的邮箱或隐私邮箱。
+\begin{tcolorbox}[colback=black!4,colframe=black!15,boxrule=.4pt,arc=0pt]
+\small
+\begin{verbatim}
+git --version
+git config --global user.name "Zhang San"
+git config --global user.email "zhangsan@example.com"
+\end{verbatim}
+\end{tcolorbox}
+
+\noindent 下表供查阅，无需逐行执行。命令中的 \texttt{URL} 表示仓库地址，\texttt{docs/start} 是本例的工作分支名。
+
+\medskip
+\noindent\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{命令} & \textbf{什么时候用}\\
+\midrule
+\texttt{git init} & 在当前目录新建本地仓库。加入已有项目时用下一条命令即可。\\
+\texttt{git clone URL} & 将远程仓库复制到本地，通常将来源命名为 \texttt{origin}。\\
+\texttt{git remote -v} & 查看远程仓库名称和对应的拉取、推送地址。\\
+\midrule
+\texttt{git status} & 查看当前分支、已暂存和未暂存的文件。\\
+\texttt{git checkout -b docs/start} & 从当前位置创建并切换到新分支。\\
+\texttt{git checkout main} & 切回已有的 \texttt{main} 分支。\\
+\texttt{git diff} & 查看已跟踪文件中尚未暂存的改动。\\
+\texttt{git add README.md} & 将该文件当前的改动放入暂存区。\\
+\texttt{git diff -{}-cached} & 检查下一次提交将包含哪些改动。\\
+\texttt{git commit -m "Add setup steps"} & 将暂存区的改动保存为一次本地提交。\\
+\texttt{git log -{}-oneline -5} & 查看最近五次提交的编号和摘要。\\
+\midrule
+\texttt{git fetch upstream} & 获取小组仓库的最新记录，保留当前工作目录。\\
+\texttt{git pull -{}-ff-only upstream main} & 在本地 \texttt{main} 上同步小组主分支。若两边历史已分叉，命令会停止。\\
+\texttt{git push -u origin docs/start} & 首次推送工作分支并建立跟踪关系。之后在该分支上执行 \texttt{git push} 即可。\\
+\bottomrule
+\end{tabularx}
+
+\clearpage
+\subsection{小组如何建库和分工}
+建议采用 \official{https://docs.github.com/zh/get-started/using-github/github-flow}{GitHub Flow} 的分支协作方式。下面以允许 Fork 的仓库为例。每个任务使用一个工作分支，完成后通过 Pull Request（PR）请组员审阅，再合并到小组主分支。
+
+\medskip
+\noindent\textbf{负责人建库。} 在 GitHub 点击 \textbf{New repository}，选择仓库所属的组织或账号，填写项目名，按资料的公开范围设置可见性。新项目可勾选添加 README，创建后邀请组员。已有仓库直接使用即可。本文假设默认分支为 \texttt{main}。
+
+\medskip
+\noindent\textbf{成员认领任务。} 先在小组仓库查找相关 Issue。若已有同学在处理，先在评论区商量分工。若没有相关记录，可以按下方示例创建一条。
+
+\subsection{提出 Issue}
+Issue 用来记录问题、需求或待办事项。打开小组仓库的 \textbf{Issues}，搜索关键词，确认没有重复后点击 \textbf{New issue}。如有模板，按模板填写。下面是张三发现启动说明不完整时提交的示例。
+
+\begin{tcolorbox}[colback=black!2,colframe=black!18,colbacktitle=black!9,
+coltitle=black,title={\textbf{README 缺少依赖安装步骤，首次启动提示找不到 Flask}},
+arc=0pt,boxrule=.5pt]
+\small
+\textbf{环境}\quad Windows 11，Python 3.12，使用全新虚拟环境。
+
+\textbf{复现步骤}\quad 克隆仓库，按 README 进入项目根目录，执行 \texttt{python app.py}。
+
+\textbf{实际结果}\quad 终端显示 \texttt{ModuleNotFoundError: No module named 'flask'}，程序退出。
+
+\textbf{预期结果}\quad 新成员按 README 从头操作，可以启动应用。
+
+\textbf{建议修改}\quad 在启动命令前补充 \texttt{python -m pip install -r requirements.txt}。请另一位组员用新环境按文档验证。
+\end{tcolorbox}
+
+\noindent 点击 \textbf{Create} 后记下编号。假设这条 Issue 的编号是 \texttt{\#12}，张三可以留言：“我来补充依赖安装步骤，完成后请一位同学在新环境里试跑。”如果提交的是新功能需求，写清谁会用、要解决什么问题，以及怎样才算完成即可。
+
+\medskip
+\noindent\textbf{附日志或截图前，}请先遮住密码、令牌、身份证号及其他个人信息。
+
+\clearpage
+\subsection{从 Fork 到合并 Pull Request}
+\noindent\textbf{第一步：Fork 并克隆。} 在小组仓库点击 \textbf{Fork}，选择个人账号并点击 \textbf{Create fork}。Fork 会在 GitHub 上生成个人副本，克隆则把副本下载到电脑。下面假设仓库名为 \texttt{demo}，请把 \texttt{YOUR-NAME} 和 \texttt{TEAM} 分别替换为自己的用户名和小组仓库所有者的账号名。
+\begin{tcolorbox}[colback=black!4,colframe=black!15,boxrule=.4pt,arc=0pt]
+\small
+\begin{verbatim}
+git clone https://github.com/YOUR-NAME/demo.git
+cd demo
+git remote add upstream https://github.com/TEAM/demo.git
+git remote -v
+\end{verbatim}
+\end{tcolorbox}
+\noindent 确认 \texttt{origin} 指向个人副本，\texttt{upstream} 指向小组仓库。以上操作只需做一次。
+
+\medskip
+\noindent\textbf{第二步：同步主分支并新建工作分支。} 在项目目录中执行：
+\begin{tcolorbox}[colback=black!4,colframe=black!15,boxrule=.4pt,arc=0pt]
+\small
+\begin{verbatim}
+git checkout main
+git pull --ff-only upstream main
+git checkout -b docs/start
+\end{verbatim}
+\end{tcolorbox}
+\noindent\textbf{第三步：修改、检查并推送。} 编辑并保存 \texttt{README.md}，在新环境里按修改后的说明试跑。确认下面的差异只涉及本次任务，再提交并推送。
+\begin{tcolorbox}[colback=black!4,colframe=black!15,boxrule=.4pt,arc=0pt]
+\small
+\begin{verbatim}
+git status
+git diff
+git add README.md
+git diff --cached
+git commit -m "Document dependency installation in README"
+git push -u origin docs/start
+\end{verbatim}
+\end{tcolorbox}
+
+\noindent\textbf{第四步：发起 PR。} 在 GitHub 点击 \textbf{Compare \& pull request}。检查合并方向，来源为个人副本的 \texttt{docs/start}，目标为小组仓库的 \texttt{main}。标题写“补充 README 依赖安装步骤”，正文说明改了什么、如何验证，另起一行写 \texttt{Closes \#12}。点击 \textbf{Create pull request}，请组员审阅。
+
+\medskip
+\noindent\textbf{第五步：评审与合并。} 组员在 \textbf{Files changed} 中检查差异并试跑。需要修改时，张三在原分支继续提交并执行 \texttt{git push}，同一个 PR 会自动更新。检查通过后，由有权限的成员合并。合入默认分支后，关联的 Issue 会自动关闭。下次任务从第二步开始，换用新的分支名。
+\end{spacing}
+\endinput

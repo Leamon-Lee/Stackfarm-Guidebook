@@ -1,0 +1,13 @@
+/latex/build/
+/latex/qa/
+/latex/$out/
+/latex/books/original-template.zip
+/latex/pics/
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+/latex/main.pdf
